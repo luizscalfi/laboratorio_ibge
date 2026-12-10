@@ -3,15 +3,13 @@ name: testes
 on:
   push:
   pull_request:
-  schedule:
-    - cron: "0 9 * * 1"  # toda segunda: confere se as APIs ainda respondem no formato esperado
 
 jobs:
   testes:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip

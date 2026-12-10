@@ -1,0 +1,44 @@
+name: atualizar dados
+
+# Toda segunda-feira: baixa as APIs, refaz o modelo e as figuras e versiona o
+# resultado. O push dispara o novo deploy do painel no Render.
+on:
+  schedule:
+    - cron: "0 9 * * 1"  # 06:00 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Pipeline (APIs, transformação, modelo)
+        run: python -m dengue_bauru.pipeline --sem-banco
+      - name: Figuras do README
+        run: python -m dengue_bauru.figuras
+      - name: Testes com os dados novos
+        run: pytest -q
+      - name: Commit se algo mudou
+        run: |
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "Sem dados novos."
+            exit 0
+          fi
+          semana=$(tail -n 1 data/processed/dengue_limpo.csv | cut -d, -f3)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dados atualizados até a semana epidemiológica ${semana}"
+          git push

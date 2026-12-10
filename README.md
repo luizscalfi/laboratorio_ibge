@@ -62,6 +62,9 @@ tests/                         pytest; tests/fixtures traz os CSVs usados na 2ª
 
 ## Resultados
 
+*Números com dados até a semana epidemiológica 48 de 2026. O painel e as figuras são atualizados
+toda semana; o texto abaixo, não.*
+
 ### Sazonalidade
 
 Entre 2010 e 2026, **63% dos casos** foram notificados de março a maio. Os anos com mais casos
@@ -132,8 +135,13 @@ em `.pgdata/`. Para usar outro banco:
 export DATABASE_URL=postgresql://usuario:senha@host:5432/banco
 ```
 
-O CI roda os testes e o pipeline contra as APIs a cada push e toda segunda-feira, para avisar se
-alguma fonte mudar de formato.
+## Automação
+
+- **`testes.yml`**: a cada push, roda o linter, os testes e o pipeline contra as APIs.
+- **`atualizar_dados.yml`**: toda segunda-feira às 6h (Brasília), baixa as semanas novas, refaz o
+  backtest, a previsão e as figuras, roda os testes e versiona `data/` e `docs/`. O commit dispara
+  um novo deploy do painel no Render. Também pode ser executado à mão na aba Actions. Se uma API
+  mudar de formato, as validações falham, nada é versionado e o GitHub avisa por e-mail.
 
 ## Fontes
 
