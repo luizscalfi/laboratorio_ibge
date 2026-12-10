@@ -1,0 +1,5 @@
+{
+  "modelo_escolhido": "poisson_glm",
+  "ganho_medio_sobre_ingenua": 0.326125,
+  "semanas_ignoradas_por_atraso": 4
+}

@@ -1,0 +1,9 @@
+origem,horizonte,data_inicio_semana,casos_previstos,modelo
+2026-11-01,1,2026-11-08,99.3,poisson_glm
+2026-11-01,2,2026-11-15,103.4,poisson_glm
+2026-11-01,3,2026-11-22,112.1,poisson_glm
+2026-11-01,4,2026-11-29,123.8,poisson_glm
+2026-11-01,5,2026-12-06,141.3,poisson_glm
+2026-11-01,6,2026-12-13,164.8,poisson_glm
+2026-11-01,7,2026-12-20,196.1,poisson_glm
+2026-11-01,8,2026-12-27,238.3,poisson_glm

@@ -1,0 +1,22 @@
+name: testes
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 9 * * 1"  # toda segunda: confere se as APIs ainda respondem no formato esperado
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -q
+      - name: Pipeline com as APIs (sem banco)
+        run: python -m dengue_bauru.pipeline --sem-banco --sem-modelo
